@@ -1,0 +1,14 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: court-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pcifms_court
+      database: pcifms_court
+jwt:
+  secret: pcifms-super-secret-jwt-key-2025-government-india-256bit-long-key
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

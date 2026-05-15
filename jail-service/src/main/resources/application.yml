@@ -1,0 +1,14 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: jail-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pcifms_jail
+      database: pcifms_jail
+jwt:
+  secret: pcifms-super-secret-jwt-key-2025-government-india-256bit-long-key
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,14 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: sos-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pcifms_sos
+      database: pcifms_sos
+jwt:
+  secret: pcifms-super-secret-jwt-key-2025-government-india-256bit-long-key
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

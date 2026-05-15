@@ -1,0 +1,17 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: citizen-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pcifms_citizen
+      database: pcifms_citizen
+jwt:
+  secret: pcifms-super-secret-jwt-key-2025-government-india-256bit-long-key
+auth:
+  service:
+    url: http://localhost:8081
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

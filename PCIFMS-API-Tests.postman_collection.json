@@ -1,0 +1,394 @@
+{
+  "info": {
+    "name": "PCIFMS API Tests",
+    "description": "Police Crime Intelligence & FIR Management System - Complete API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "AUTH_URL",    "value": "http://localhost:8081"},
+    {"key": "CITIZEN_URL", "value": "http://localhost:8082"},
+    {"key": "STATION_URL", "value": "http://localhost:8083"},
+    {"key": "CRIMINAL_URL","value": "http://localhost:8084"},
+    {"key": "ANALYTICS_URL","value": "http://localhost:8085"},
+    {"key": "COURT_URL",   "value": "http://localhost:8086"},
+    {"key": "JAIL_URL",    "value": "http://localhost:8087"},
+    {"key": "CYBER_URL",   "value": "http://localhost:8088"},
+    {"key": "SOS_URL",     "value": "http://localhost:8089"},
+    {"key": "TOKEN",       "value": ""}
+  ],
+  "item": [
+    {
+      "name": "1. AUTH SERVICE",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "url": "{{AUTH_URL}}/api/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"admin@pcifms.gov.in\",\"password\":\"Admin@123\"}"}
+          }
+        },
+        {
+          "name": "Login - Citizen",
+          "request": {
+            "method": "POST",
+            "url": "{{AUTH_URL}}/api/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"citizen@test.com\",\"password\":\"Test@123\"}"}
+          }
+        },
+        {
+          "name": "Login - Officer",
+          "request": {
+            "method": "POST",
+            "url": "{{AUTH_URL}}/api/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\":\"officer@pcifms.gov.in\",\"password\":\"Officer@123\"}"}
+          }
+        },
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "url": "{{AUTH_URL}}/api/auth/register",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Rajesh Kumar\",\"email\":\"rajesh@test.com\",\"password\":\"Test@1234\",\"phone\":\"9876543210\",\"role\":\"CITIZEN\"}"}
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{AUTH_URL}}/api/auth/users",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {"method": "GET", "url": "{{AUTH_URL}}/api/auth/health"}
+        }
+      ]
+    },
+    {
+      "name": "2. FIR MANAGEMENT",
+      "item": [
+        {
+          "name": "File New FIR",
+          "request": {
+            "method": "POST",
+            "url": "{{CITIZEN_URL}}/api/firs",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"citizenId\":\"citizen123\",\"citizenName\":\"Priya Sharma\",\"citizenPhone\":\"9876543210\",\"crimeType\":\"THEFT\",\"description\":\"My mobile phone was stolen at the bus stop near Anna Nagar on 01-Jan-2025 at 6 PM. The suspect was wearing a blue shirt.\",\"incidentLocation\":\"Anna Nagar Bus Stop, Chennai\",\"incidentDistrict\":\"Chennai\",\"incidentDateTime\":\"2025-01-01T18:00:00\",\"suspectDescription\":\"Male, 25-30 years, blue shirt, medium height\",\"stationId\":\"STN001\"}"}
+          }
+        },
+        {
+          "name": "Track FIR by Number",
+          "request": {
+            "method": "GET",
+            "url": "{{CITIZEN_URL}}/api/firs/number/FIR-2025-00001"
+          }
+        },
+        {
+          "name": "Get All FIRs",
+          "request": {
+            "method": "GET",
+            "url": "{{CITIZEN_URL}}/api/firs",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Assign Officer to FIR",
+          "request": {
+            "method": "PUT",
+            "url": "{{CITIZEN_URL}}/api/firs/FIR_ID_HERE/assign",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"officerId\":\"officer123\",\"officerName\":\"Officer Kumar\"}"}
+          }
+        },
+        {
+          "name": "Update FIR Status",
+          "request": {
+            "method": "PUT",
+            "url": "{{CITIZEN_URL}}/api/firs/FIR_ID_HERE/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"status\":\"UNDER_INVESTIGATION\",\"note\":\"Officer assigned and investigation started\"}"}
+          }
+        },
+        {
+          "name": "FIR Statistics",
+          "request": {"method": "GET", "url": "{{CITIZEN_URL}}/api/firs/stats"}
+        },
+        {
+          "name": "Submit Anonymous Tip",
+          "request": {
+            "method": "POST",
+            "url": "{{CITIZEN_URL}}/api/tips",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"crimeType\":\"DRUG_TRAFFICKING\",\"description\":\"Illegal activity happening at Warehouse near T.Nagar, Chennai every night between 10 PM - 2 AM.\",\"suspectedLocation\":\"T.Nagar Warehouse, Chennai\",\"suspectDescription\":\"A group of 4-5 men with white van\"}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. STATION MANAGEMENT",
+      "item": [
+        {
+          "name": "Add Police Station",
+          "request": {
+            "method": "POST",
+            "url": "{{STATION_URL}}/api/stations",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"stationCode\":\"STN001\",\"stationName\":\"Anna Nagar Police Station\",\"address\":\"5th Avenue, Anna Nagar, Chennai\",\"district\":\"Chennai\",\"state\":\"Tamil Nadu\",\"phone\":\"044-26161000\",\"inChargeName\":\"SI Sharma\"}"}
+          }
+        },
+        {
+          "name": "Register Officer",
+          "request": {
+            "method": "POST",
+            "url": "{{STATION_URL}}/api/officers",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"badgeNumber\":\"PCF001\",\"name\":\"Officer Kumar\",\"rank\":\"SI\",\"stationId\":\"STN001\",\"stationName\":\"Anna Nagar Police Station\",\"phone\":\"9876543210\",\"email\":\"officer@pcifms.gov.in\",\"currentShift\":\"MORNING\"}"}
+          }
+        },
+        {
+          "name": "Add Case Diary Entry",
+          "request": {
+            "method": "POST",
+            "url": "{{STATION_URL}}/api/cases/diary/FIR_ID_HERE/entry",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"entryDate\":\"2025-01-02\",\"content\":\"Visited the crime scene. Collected CCTV footage from nearby shop. Identified suspect from footage. Suspect name: Ravi Kumar, lives in Kodambakkam.\",\"officerId\":\"officer123\"}"}
+          }
+        },
+        {
+          "name": "Log Evidence",
+          "request": {
+            "method": "POST",
+            "url": "{{STATION_URL}}/api/cases/evidence",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"firId\":\"FIR_ID_HERE\",\"firNumber\":\"FIR-2025-00001\",\"evidenceType\":\"DIGITAL\",\"description\":\"CCTV footage from Anna Nagar Bus Stop shop showing suspect\",\"collectedBy\":\"Officer Kumar\",\"currentLocation\":\"Evidence Room - STN001\",\"condition\":\"GOOD\",\"courtStatus\":\"WITH_POLICE\"}"}
+          }
+        },
+        {
+          "name": "Update Officer Location",
+          "request": {
+            "method": "PUT",
+            "url": "{{STATION_URL}}/api/officers/OFFICER_ID/location",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"latitude\":13.0827,\"longitude\":80.2707}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. CRIMINAL DATABASE",
+      "item": [
+        {
+          "name": "Add Criminal Record",
+          "request": {
+            "method": "POST",
+            "url": "{{CRIMINAL_URL}}/api/criminals",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Ravi Kumar\",\"aliases\":[\"Ravi Thief\",\"Black Ravi\"],\"dateOfBirth\":\"1995-05-15\",\"gender\":\"Male\",\"address\":\"12, Kodambakkam, Chennai\",\"district\":\"Chennai\",\"state\":\"Tamil Nadu\",\"phone\":\"9988776655\",\"status\":\"ACTIVE\",\"dangerLevel\":\"MEDIUM\",\"wantedStatus\":\"LOCAL\",\"vehicles\":[{\"plateNumber\":\"TN09BX1234\",\"vehicleType\":\"Bike\",\"color\":\"Black\",\"make\":\"Honda\",\"stolen\":false}]}"}
+          }
+        },
+        {
+          "name": "Search Criminal by Name",
+          "request": {
+            "method": "GET",
+            "url": "{{CRIMINAL_URL}}/api/criminals/search/name/Ravi",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Search by Vehicle Plate",
+          "request": {
+            "method": "GET",
+            "url": "{{CRIMINAL_URL}}/api/criminals/search/plate/TN09BX1234",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Get National Wanted List",
+          "request": {
+            "method": "GET",
+            "url": "{{CRIMINAL_URL}}/api/criminals/wanted",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. ANALYTICS & HEATMAP",
+      "item": [
+        {
+          "name": "Record Crime Event",
+          "request": {
+            "method": "POST",
+            "url": "{{ANALYTICS_URL}}/api/analytics/events",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"firNumber\":\"FIR-2025-00001\",\"crimeType\":\"THEFT\",\"district\":\"Chennai\",\"area\":\"Anna Nagar\",\"latitude\":13.0850,\"longitude\":80.2101,\"crimeDateTime\":\"2025-01-01T18:00:00\",\"resolved\":false}"}
+          }
+        },
+        {
+          "name": "Get Crime Heatmap Data",
+          "request": {"method": "GET", "url": "{{ANALYTICS_URL}}/api/analytics/heatmap"}
+        },
+        {
+          "name": "Get Hotspots",
+          "request": {"method": "GET", "url": "{{ANALYTICS_URL}}/api/analytics/hotspots"}
+        },
+        {
+          "name": "Get Crime Summary",
+          "request": {"method": "GET", "url": "{{ANALYTICS_URL}}/api/analytics/summary"}
+        }
+      ]
+    },
+    {
+      "name": "6. COURT MANAGEMENT",
+      "item": [
+        {
+          "name": "File Court Case",
+          "request": {
+            "method": "POST",
+            "url": "{{COURT_URL}}/api/courts/cases",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"firId\":\"FIR_ID_HERE\",\"firNumber\":\"FIR-2025-00001\",\"chargesheet\":\"Accused Ravi Kumar is charged under IPC Section 379 (Theft). Evidence includes CCTV footage, witness statements, and recovered stolen property.\",\"accusedNames\":\"Ravi Kumar\",\"sections\":\"IPC 379, IPC 411\",\"courtName\":\"Chennai City Civil Court\",\"judgeName\":\"Hon. Judge Krishnamurthy\",\"witnesses\":[\"Witness 1: Priya Sharma\",\"Witness 2: Shopkeeper Murugan\"]}"}
+          }
+        },
+        {
+          "name": "Schedule Hearing",
+          "request": {
+            "method": "PUT",
+            "url": "{{COURT_URL}}/api/courts/cases/CASE_ID_HERE/hearing",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"date\":\"2025-03-15\"}"}
+          }
+        },
+        {
+          "name": "Record Judgment",
+          "request": {
+            "method": "PUT",
+            "url": "{{COURT_URL}}/api/courts/cases/CASE_ID_HERE/judgment",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"judgment\":\"Accused found guilty. Evidence conclusively proves theft.\",\"sentence\":\"6 months rigorous imprisonment and fine of Rs 5000\",\"status\":\"CONVICTED\"}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. JAIL MANAGEMENT",
+      "item": [
+        {
+          "name": "Admit Inmate",
+          "request": {
+            "method": "POST",
+            "url": "{{JAIL_URL}}/api/inmates",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"criminalId\":\"CRIM_ID_HERE\",\"name\":\"Ravi Kumar\",\"caseNumber\":\"CC-2025-00001\",\"firNumber\":\"FIR-2025-00001\",\"cellNumber\":\"B-12\",\"jailName\":\"Central Prison Chennai\",\"entryDate\":\"2025-03-20\",\"expectedReleaseDate\":\"2025-09-20\",\"healthStatus\":\"GOOD\"}"}
+          }
+        },
+        {
+          "name": "Log Visitor",
+          "request": {
+            "method": "POST",
+            "url": "{{JAIL_URL}}/api/inmates/INMATE_ID/visit",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"visitorName\":\"Sunita Kumar\",\"visitorId\":\"AADHAR-XXXX\",\"relationship\":\"Wife\",\"purpose\":\"Personal visit\",\"approvedBy\":\"Warden Suresh\"}"}
+          }
+        },
+        {
+          "name": "Update Conduct Score",
+          "request": {
+            "method": "PUT",
+            "url": "{{JAIL_URL}}/api/inmates/INMATE_ID/conduct",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"change\":5,\"note\":\"Helped in jail cleaning drive\"}"}
+          }
+        },
+        {
+          "name": "Get Parole Eligible Inmates",
+          "request": {
+            "method": "GET",
+            "url": "{{JAIL_URL}}/api/inmates/parole-eligible",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Jail Statistics",
+          "request": {"method": "GET", "url": "{{JAIL_URL}}/api/inmates/stats"}
+        }
+      ]
+    },
+    {
+      "name": "8. CYBER CRIME CELL",
+      "item": [
+        {
+          "name": "File Cyber Complaint",
+          "request": {
+            "method": "POST",
+            "url": "{{CYBER_URL}}/api/cyber/complaints",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"citizenId\":\"citizen123\",\"citizenName\":\"Anbu Selvan\",\"citizenPhone\":\"9876543210\",\"crimeType\":\"UPI_FRAUD\",\"description\":\"Received a call from 8888888888 claiming to be from SBI bank. They convinced me to share OTP and transferred Rs 45000 from my account.\",\"suspectPhone\":\"8888888888\",\"amountLost\":45000,\"bankName\":\"SBI\",\"accountNumber\":\"XXXX1234\",\"upiId\":\"victim@sbi\",\"incidentDateTime\":\"2025-01-05T14:30:00\",\"transactionIds\":[\"TXN20250105143022\"]}"}
+          }
+        },
+        {
+          "name": "Get All Cyber Complaints",
+          "request": {
+            "method": "GET",
+            "url": "{{CYBER_URL}}/api/cyber/complaints",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Cyber Crime Statistics",
+          "request": {"method": "GET", "url": "{{CYBER_URL}}/api/cyber/stats"}
+        }
+      ]
+    },
+    {
+      "name": "9. SOS EMERGENCY",
+      "item": [
+        {
+          "name": "Trigger SOS Alert",
+          "request": {
+            "method": "POST",
+            "url": "{{SOS_URL}}/api/sos/trigger",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"citizenId\":\"citizen123\",\"citizenName\":\"Meena Kumari\",\"citizenPhone\":\"9876543210\",\"latitude\":13.0827,\"longitude\":80.2707,\"locationDescription\":\"Near Koyambedu Bus Stand, Chennai\",\"alertType\":\"WOMEN_SAFETY\",\"nearestStationId\":\"STN001\"}"}
+          }
+        },
+        {
+          "name": "Get Active SOS Alerts",
+          "request": {
+            "method": "GET",
+            "url": "{{SOS_URL}}/api/sos/active",
+            "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}]
+          }
+        },
+        {
+          "name": "Officer Responds to SOS",
+          "request": {
+            "method": "PUT",
+            "url": "{{SOS_URL}}/api/sos/ALERT_ID/respond",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"officerId\":\"officer123\",\"officerName\":\"Officer Kumar\"}"}
+          }
+        },
+        {
+          "name": "Resolve SOS Alert",
+          "request": {
+            "method": "PUT",
+            "url": "{{SOS_URL}}/api/sos/ALERT_ID/resolve",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+            "body": {"mode": "raw", "raw": "{\"resolution\":\"Officer arrived. Citizen is safe. Situation resolved.\"}"}
+          }
+        },
+        {
+          "name": "SOS Statistics",
+          "request": {"method": "GET", "url": "{{SOS_URL}}/api/sos/stats"}
+        }
+      ]
+    }
+  ]
+}
